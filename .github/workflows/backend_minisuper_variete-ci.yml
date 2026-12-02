@@ -3,17 +3,17 @@ name: CI backend_minisuper_variete
 on:
   push:
     branches: [main]
-    paths: ['backend_minisuper_variete/**', '.github/workflows/dbackend_minisuper_variete-ci.yml']
+    paths: ['backend_minisuper_variete/**', '.github/workflows/backend_minisuper_variete-ci.yml']
   pull_request:
     branches: [main]
-    paths: ['backend_minisuper_variete/**', '.github/workflows/dbackend_minisuper_variete-ci.yml']
+    paths: ['backend_minisuper_variete/**', '.github/workflows/backend_minisuper_variete-ci.yml']
 
 jobs:
   test:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: dbackend_minisuper_variete
+        working-directory: backend_minisuper_variete
     steps:
       - uses: actions/checkout@v5
 
@@ -21,7 +21,7 @@ jobs:
         with:
           node-version: 24
           cache: npm
-          cache-dependency-path: dbackend_minisuper_variete/package-lock.json
+          cache-dependency-path: backend_minisuper_variete/package-lock.json
 
       - name: Instalar dependencias
         run: npm ci
